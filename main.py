@@ -1,28 +1,34 @@
-"""The balance speaks at 2 A.M.: one text, no mercy."""
+"""A 2 A.M. text from the account, itemising the damage."""
 
-from pathlib import Path
-
-MESSAGE = (
-    "Hi, it's your balance: $12.41. That $74 emergency pickle, delivered "
-    "at 2 A.M. by a man named Chad, was neither an emergency nor, legally, dinner."
-)
-# The two halves join into the single 145-character text the judge reads.
-assert len(MESSAGE) == 145 and len(MESSAGE) <= 179
+from dataclasses import dataclass
 
 
-def deliver():
-    """Write the bank text to /output/entry.txt, falling back locally."""
-    folder = Path("/output")
-    try:
-        folder.mkdir(parents=True, exist_ok=True)
-    except OSError:
-        folder = Path("output")
-        folder.mkdir(exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(MESSAGE + "\n", encoding="utf-8")
-    return target
+@dataclass(frozen=True)
+class Statement:
+    balance: str = "$9.16"
+    purchase: str = "the $68 emergency sword"
+    verdict: str = "it is decorative, the shipping was not, and neither was your judgment"
+
+    def text(self) -> str:
+        line = (
+            f"Hi, it's your balance: {self.balance}. "
+            f"That {self.purchase} just landed — {self.verdict}."
+        )
+        assert 1 <= len(line) <= 179, len(line)
+        return line
+
+
+def main() -> None:
+    import pathlib
+
+    out = pathlib.Path("/output")
+    if not out.is_dir():
+        out = pathlib.Path("output")
+    out.mkdir(parents=True, exist_ok=True)
+    line = Statement().text()
+    (out / "entry.txt").write_text(line + "\n", encoding="utf-8")
+    print(len(line), "chars, statement sent")
 
 
 if __name__ == "__main__":
-    # Chad has been notified; the balance rests its case.
-    print(deliver(), len(MESSAGE), "chars, case closed")
+    main()
