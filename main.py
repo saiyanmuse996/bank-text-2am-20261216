@@ -5,14 +5,15 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Statement:
-    balance: str = "$9.16"
-    purchase: str = "the $68 emergency sword"
-    verdict: str = "it is decorative, the shipping was not, and neither was your judgment"
+    balance: str = "$6.12"
+    rent: str = "Rent leaves tomorrow"
+    purchase: str = "the $74 inflatable hot tub arrives tonight"
+    verdict: str = "one of you is getting evicted in style"
 
     def text(self) -> str:
         line = (
-            f"Hi, it's your balance: {self.balance}. "
-            f"That {self.purchase} just landed — {self.verdict}."
+            f"Hi, it is your balance: {self.balance}. "
+            f"{self.rent}, but {self.purchase} — {self.verdict}."
         )
         assert 1 <= len(line) <= 179, len(line)
         return line
@@ -27,7 +28,8 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     line = Statement().text()
     (out / "entry.txt").write_text(line + "\n", encoding="utf-8")
-    print(len(line), "chars, statement sent")
+    # Rent and the hot tub cannot both stay.
+    print(len(line), "chars, eviction notice sent")
 
 
 if __name__ == "__main__":
